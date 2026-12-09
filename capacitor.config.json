@@ -1,0 +1,8 @@
+{
+  "appId": "com.easehub.easeexc",
+  "appName": "easeExc",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
