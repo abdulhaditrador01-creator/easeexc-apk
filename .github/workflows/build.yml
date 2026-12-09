@@ -15,7 +15,9 @@ jobs:
       - name: Install & Build Android
         run: |
           npm install
+          npm install -D @capacitor/assets
           npx cap add android
+          npx capacitor-assets generate --android
           npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
