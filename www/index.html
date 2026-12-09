@@ -2285,5 +2285,45 @@
       });
     })();
   </script>
+<script>
+(function () {
+  const cap = window.Capacitor;
+  if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+
+  const origDownload = window.triggerRobustDownload;
+  window.triggerRobustDownload = async function (blob, filename) {
+    try {
+      const reader = new FileReader();
+      const base64Data = await new Promise((resolve, reject) => {
+        reader.onloadend = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+
+      const { Filesystem, Share } = cap.Plugins;
+      const saved = await Filesystem.writeFile({
+        path: 'easeExc/' + filename,
+        data: base64Data,
+        directory: 'DOCUMENTS',
+        recursive: true
+      });
+
+      if (typeof showToast === 'function') {
+        showToast('Saved to Documents/easeExc/' + filename);
+      }
+
+      if (Share && Share.share) {
+        await Share.share({
+          title: filename,
+          url: saved.uri,
+          dialogTitle: 'Save or Open ' + filename
+        });
+      }
+    } catch (err) {
+      if (typeof origDownload === 'function') origDownload(blob, filename);
+    }
+  };
+})();
+</script>
 </body>
               </html>
