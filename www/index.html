@@ -2287,41 +2287,83 @@
   </script>
 <script>
 (function () {
-  const cap = window.Capacitor;
-  if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+  function isCapacitorApp() {
+    return !!(window.Capacitor && (
+      (typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ||
+      window.Capacitor.platform === 'android' ||
+      window.Capacitor.isNative === true
+    ));
+  }
 
-  const origDownload = window.triggerRobustDownload;
-  window.triggerRobustDownload = async function (blob, filename) {
-    try {
+  async function nativeSaveAndShare(blob, filename) {
+    const cap = window.Capacitor;
+    const { Filesystem, Share } = cap.Plugins || {};
+    if (!Filesystem) throw new Error('Filesystem plugin missing');
+
+    const base64Data = await new Promise((resolve, reject) => {
       const reader = new FileReader();
-      const base64Data = await new Promise((resolve, reject) => {
-        reader.onloadend = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
+      reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
 
-      const { Filesystem, Share } = cap.Plugins;
-      const saved = await Filesystem.writeFile({
-        path: 'easeExc/' + filename,
+    const safeName = (filename || 'easeExc-output').replace(/[^a-zA-Z0-9._-]/g, '_');
+
+    // 1. Write to CACHE (requires zero Android storage permissions)
+    const cached = await Filesystem.writeFile({
+      path: safeName,
+      data: base64Data,
+      directory: 'CACHE'
+    });
+
+    // 2. Also try saving a copy in Documents/easeExc
+    try {
+      await Filesystem.writeFile({
+        path: 'easeExc/' + safeName,
         data: base64Data,
         directory: 'DOCUMENTS',
         recursive: true
       });
+    } catch (e) {}
 
-      if (typeof showToast === 'function') {
-        showToast('Saved to Documents/easeExc/' + filename);
-      }
-
-      if (Share && Share.share) {
-        await Share.share({
-          title: filename,
-          url: saved.uri,
-          dialogTitle: 'Save or Open ' + filename
-        });
-      }
-    } catch (err) {
-      if (typeof origDownload === 'function') origDownload(blob, filename);
+    // 3. Open Android native Save / Share sheet
+    if (Share && typeof Share.share === 'function') {
+      await Share.share({
+        title: safeName,
+        url: cached.uri,
+        dialogTitle: 'Save or Share ' + safeName
+      });
     }
+  }
+
+  // Intercept clicks on Download and Save/Share buttons inside Capacitor APK
+  document.addEventListener('click', function (e) {
+    if (!isCapacitorApp()) return;
+    const btn = e.target.closest('button, a');
+    if (!btn) return;
+    const label = (btn.innerText || btn.textContent || '').trim();
+    if (!/^(Download|Save\s*\/\s*Share)/i.test(label)) return;
+
+    const anchor = btn.tagName === 'A' ? btn : btn.parentElement && btn.parentElement.querySelector('a[download]');
+    const filename = (anchor && anchor.getAttribute('download')) ||
+      label.replace(/^Download\s+/i, '').replace(/\s*\([^)]+\)\s*$/, '').trim() ||
+      'easeExc-file';
+
+    if (window.__lastConvertedBlob instanceof Blob) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      nativeSaveAndShare(window.__lastConvertedBlob, window.__lastConvertedName || filename)
+        .catch(err => alert('Save error: ' + (err && err.message ? err.message : err)));
+    }
+  }, true);
+
+  // Hook URL.createObjectURL so every generated Blob is captured automatically
+  const origCreateObjectURL = URL.createObjectURL.bind(URL);
+  URL.createObjectURL = function (obj) {
+    if (obj instanceof Blob) {
+      window.__lastConvertedBlob = obj;
+    }
+    return origCreateObjectURL(obj);
   };
 })();
 </script>
