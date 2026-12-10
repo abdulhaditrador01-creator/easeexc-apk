@@ -1,2371 +1,278 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>easeExc — Ultra-Luxury 100% Client-Side File Conversion Atelier</title>
-  <meta name="description" content="Convert images, PDFs, DOCX, HTML to ZIP, ZIP archives, Excel/CSV/JSON, audio, and extract MP3 from video 100% locally in your browser. Zero uploads, maximum privacy." />
-  <meta name="keywords" content="easeExc, free file converter, client-side converter, HTML to ZIP, ZIP extractor, PDF converter, image compressor, DOCX to PDF, XLSX to CSV, video to MP3" />
-  <meta name="theme-color" content="#07080C" />
-
-  <!-- Editorial Luxury Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            obsidian: {
-              950: '#07080C',
-              900: '#0D1017',
-              800: '#151924',
-            },
-            pearl: {
-              50: '#FBF9F5',
-              100: '#F4EFE6',
-              200: '#E8DFD1',
-            },
-            champagne: {
-              200: '#F7E7B4',
-              300: '#E8CE7A',
-              400: '#D4AF37',
-              500: '#B59024',
-              600: '#8F6F16',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Client-Side Conversion Libraries (CDN) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>easeExc Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Client-side Conversion Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
-
-  <style>
-    :root {
-      --gold-primary: #D4AF37;
-      --gold-light: #F7E7B4;
-      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    html, body {
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    /* Custom Luxury Scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, rgba(212,175,55,0.45), rgba(212,175,55,0.15));
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(212,175,55,0.75); }
-
-    /* Liquid Champagne Gold Foil Shimmer */
-    .gold-foil-text {
-      background: linear-gradient(
-        110deg,
-        #B59024 0%,
-        #E8CE7A 22%,
-        #FFF3CC 45%,
-        #D4AF37 68%,
-        #8F6F16 100%
-      );
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: goldShimmer 5.5s linear infinite;
-    }
-
-    @keyframes goldShimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
-    }
-
-    /* Continuous Ambient Floating */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    .animate-float {
-      animation: floatSlow 4.8s ease-in-out infinite;
-    }
-
-    /* Masked Hero Line Reveal */
-    @keyframes revealUp {
-      0% {
-        opacity: 0;
-        transform: translateY(28px) scale(0.98);
-        filter: blur(5px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-    .hero-reveal-1 { animation: revealUp 0.8s var(--ease-luxury) 0.05s both; }
-    .hero-reveal-2 { animation: revealUp 0.85s var(--ease-luxury) 0.16s both; }
-    .hero-reveal-3 { animation: revealUp 0.9s var(--ease-luxury) 0.28s both; }
-    .hero-reveal-4 { animation: revealUp 0.95s var(--ease-luxury) 0.4s both; }
-
-    /* Staggered Scroll Choreography with Guaranteed Visibility Failsafe */
-    .kinetic-card {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-      transition:
-        opacity 0.75s var(--ease-luxury),
-        transform 0.75s var(--ease-luxury),
-        filter 0.75s var(--ease-luxury),
-        box-shadow 0.4s ease,
-        border-color 0.4s ease;
-    }
-    .kinetic-card.pre-reveal {
-      opacity: 0;
-      transform: translateY(34px) scale(0.96);
-      filter: blur(4px);
-    }
-
-    /* 3D Perspective Tilt & Cursor-Tracked Spotlight Sheen */
-    .tilt-surface {
-      position: relative;
-      transform-style: preserve-3d;
-      will-change: transform;
-      --mx: 50%;
-      --my: 50%;
-    }
-    .tilt-surface::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      background: radial-gradient(
-        420px circle at var(--mx) var(--my),
-        rgba(247, 231, 180, 0.18),
-        rgba(212, 175, 55, 0.06) 40%,
-        transparent 72%
-      );
-      z-index: 1;
-    }
-    .tilt-surface:hover::before {
-      opacity: 1;
-    }
-    .tilt-surface:hover {
-      border-color: rgba(212, 175, 55, 0.52);
-      box-shadow:
-        0 28px 65px -15px rgba(212, 175, 55, 0.16),
-        0 14px 34px -15px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 0 rgba(255, 243, 204, 0.3);
-    }
-
-    /* Luxury Glass Panel */
-    .luxury-glass {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow:
-        0 24px 60px -15px rgba(24, 20, 12, 0.1),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
-    }
-    .dark .luxury-glass {
-      background: rgba(13, 16, 23, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      box-shadow:
-        0 30px 75px -15px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 0 rgba(247, 231, 180, 0.1);
-    }
-
-    /* Animated Marching Ants SVG Gold Border */
-    .drop-border-rect {
-      stroke: #D4AF37;
-      stroke-width: 2;
-      stroke-dasharray: 10 8;
-      stroke-dashoffset: 0;
-      animation: marchAnts 18s linear infinite;
-      transition: stroke-width 0.3s ease, filter 0.3s ease;
-    }
-    .drop-zone-active .drop-border-rect,
-    .drop-zone-wrap:hover .drop-border-rect {
-      stroke-width: 2.75;
-      animation-duration: 5s;
-      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.55));
-    }
-    @keyframes marchAnts {
-      to { stroke-dashoffset: -360; }
-    }
-
-    /* Magnetic CTA Button with Continuous Light Sweep */
-    .btn-luxury-gold {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #F3DE9A 0%, #D4AF37 50%, #B59024 100%);
-      color: #07080C;
-      transition: transform 0.25s var(--ease-spring), box-shadow 0.35s ease;
-    }
-    .btn-luxury-gold::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -80%;
-      width: 55%;
-      height: 200%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.55),
-        transparent
-      );
-      transform: rotate(24deg);
-      animation: buttonSweep 4.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-    .btn-luxury-gold:hover {
-      box-shadow: 0 14px 34px -6px rgba(212, 175, 55, 0.52);
-    }
-    .btn-luxury-gold:active {
-      transform: scale(0.97);
-    }
-    @keyframes buttonSweep {
-      0%, 55% { left: -80%; }
-      100% { left: 150%; }
-    }
-
-    /* Liquid Progress Bar Shimmer */
-    .progress-liquid {
-      background: linear-gradient(90deg, #B59024, #F7E7B4, #D4AF37);
-      background-size: 200% 100%;
-      animation: goldShimmer 2s linear infinite;
-    }
-
-    /* Timeline Connecting Beam */
-    .timeline-beam {
-      background: linear-gradient(90deg, transparent, #D4AF37, #FFF3CC, #D4AF37, transparent);
-      background-size: 200% 100%;
-      animation: goldShimmer 4s linear infinite;
-    }
-
-    /* Accordion Smooth Details */
-    details > summary { list-style: none; }
-    details > summary::-webkit-details-marker { display: none; }
-    details[open] .faq-chevron { transform: rotate(45deg); }
-    details[open] .faq-body {
-      animation: faqFade 0.35s var(--ease-luxury);
-    }
-    @keyframes faqFade {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Custom Range Slider */
-    input[type="range"].gold-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 9999px;
-      background: rgba(212, 175, 55, 0.25);
-      outline: none;
-    }
-    input[type="range"].gold-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #FFF3CC, #D4AF37);
-      border: 2px solid #07080C;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
-      cursor: pointer;
-      transition: transform 0.2s var(--ease-spring);
-    }
-    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-    }
-  </style>
 </head>
+<body>
+  <canvas id="goldCanvas"></canvas>
 
-<body class="bg-pearl-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 font-sans antialiased selection:bg-champagne-400 selection:text-obsidian-950 transition-colors duration-500">
-
-  <!-- Clean Top-Level Native File Input (Reset on click so selecting same file twice always fires 'change') -->
-  <input type="file" id="file-input" multiple class="sr-only" />
-
-  <!-- Ambient 2D Gold-Dust & Silk-Aurora Particle Canvas -->
-  <canvas id="luxury-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-  <!-- Toast Notification Stack -->
-  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
-
-  <!-- Sticky Glassmorphic Header -->
-  <header class="sticky top-0 z-40 border-b border-champagne-400/20 bg-pearl-50/80 dark:bg-obsidian-950/80 backdrop-blur-xl transition-colors duration-500">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between gap-4">
-      <!-- Brand Logo & Tagline -->
-      <a href="#" class="flex items-center gap-3 group focus:outline-none">
-        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-600 p-[1.5px] shadow-lg shadow-champagne-400/20 group-hover:scale-105 transition-transform duration-300">
-          <div class="w-full h-full rounded-[10.5px] bg-obsidian-950 flex items-center justify-center relative overflow-hidden">
-            <svg class="w-5 h-5 text-champagne-300 transition-transform duration-700 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
-            </svg>
-          </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-display text-2xl font-bold tracking-tight gold-foil-text">easeExc</span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-champagne-400/15 text-champagne-600 dark:text-champagne-200 border border-champagne-400/30">
-              Atelier
-            </span>
-          </div>
-          <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 tracking-wide">
-            100% Private Browser File Alchemy
-          </p>
-        </div>
-      </a>
-
-      <!-- Navigation & Theme Switch -->
-      <div class="flex items-center gap-3 sm:gap-6">
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="#formats" class="hover:text-champagne-500 dark:hover:text-champagne-300 transition-colors">Formats</a>
-          <a href="#how-it-works" class="hover:text-champagne-500 dark:hover:text-champagne-300 transition-colors">How It Works</a>
-          <a href="#faq" class="hover:text-champagne-500 dark:hover:text-champagne-300 transition-colors">FAQ</a>
-        </nav>
-
-        <!-- Celestial Sun/Moon Theme Toggle (In-Memory Only, Zero localStorage) -->
-        <button id="theme-toggle" type="button" aria-label="Toggle color theme"
-          class="relative w-14 h-8 rounded-full p-1 bg-pearl-200/90 dark:bg-obsidian-800 border border-champagne-400/35 flex items-center transition-colors duration-500 focus:outline-none focus:ring-2 focus:ring-champagne-400/50 cursor-pointer">
-          <span id="theme-thumb"
-            class="w-6 h-6 rounded-full bg-gradient-to-br from-champagne-200 to-champagne-500 text-obsidian-950 shadow-md flex items-center justify-center transform translate-x-6 transition-transform duration-500">
-            <!-- Moon Icon (Dark Mode Active) -->
-            <svg id="icon-moon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-            </svg>
-            <!-- Sun Icon (Light Mode Active) -->
-            <svg id="icon-sun" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
-            </svg>
-          </span>
-        </button>
+  <!-- Fixed Native App Top Bar -->
+  <header class="app-header">
+    <div class="brand-wrap">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <div>
+        <h1 class="app-title">easeExc</h1>
+        <p class="app-subtitle" id="screenSubtitle">Universal Offline Studio</p>
       </div>
     </div>
+    <span class="offline-pill">100% Offline</span>
   </header>
 
-  <!-- Main Content -->
-  <main class="relative z-10">
+  <!-- Main Multi-Screen Container -->
+  <main class="app-screens">
 
-    <!-- HERO & INTERACTIVE CONVERTER ATELIER -->
-    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto text-center">
-        <!-- Floating Privacy Pill -->
-        <div class="hero-reveal-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagne-400/10 border border-champagne-400/30 text-champagne-600 dark:text-champagne-200 text-xs font-mono uppercase tracking-widest mb-6 animate-float">
-          <svg class="w-3.5 h-3.5 text-champagne-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clip-rule="evenodd" />
+    <!-- SCREEN 1: CONVERT (HOME) -->
+    <section id="screen-convert" class="screen active">
+      <div class="glass-card hero-drop" id="dropZone">
+        <div class="drop-icon-wrap">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <span>Zero Servers • Zero Cloud Uploads • Pure Client-Side Alchemy</span>
         </div>
-
-        <!-- Editorial Display Headline -->
-        <h1 class="hero-reveal-2 font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.12] text-slate-900 dark:text-white">
-          Effortless File Transformation,<br />
-          <span class="gold-foil-text italic">Crafted for Absolute Privacy.</span>
-        </h1>
-
-        <p class="hero-reveal-3 mt-5 max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-          Transform images, PDFs, DOCX, HTML to ZIP, ZIP archives, Excel spreadsheets, audio tracks, and video-to-MP3 directly inside your browser’s memory—instantaneously and without ever leaving your device.
-        </p>
+        <h2 id="dropTitle">Select Any File to Convert</h2>
+        <p id="dropHint">Images, PDF, DOCX, Excel/CSV, Audio/Video, HTML or ZIP</p>
+        <input type="file" id="fileInput" hidden />
+        <button class="btn-gold" id="pickFileBtn">Choose File</button>
       </div>
 
-      <!-- Main Converter Card -->
-      <div class="hero-reveal-4 max-w-3xl mx-auto mt-10">
-        <div id="converter-card" class="tilt-surface luxury-glass rounded-3xl p-5 sm:p-8 transition-all duration-500">
-          <div class="relative z-10">
-
-            <!-- PANEL 1: DROP ZONE (Strictly separated from #workspace; hides completely when files are queued) -->
-            <div id="dropZone"
-              class="drop-zone-wrap relative rounded-2xl p-7 sm:p-12 text-center transition-all duration-300 bg-pearl-100/50 dark:bg-obsidian-950/60 hover:bg-champagne-400/[0.04]">
-              <!-- Animated Marching-Ants Dashed SVG Gold Border -->
-              <svg class="absolute inset-0 w-full h-full pointer-events-none rounded-2xl" preserveAspectRatio="none">
-                <rect x="1.5" y="1.5" width="calc(100% - 3px)" height="calc(100% - 3px)" rx="16" ry="16" fill="none" class="drop-border-rect" />
-              </svg>
-
-              <!-- Floating Gold Upload Emblem -->
-              <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-b from-champagne-400/20 to-champagne-400/5 border border-champagne-400/35 flex items-center justify-center shadow-lg shadow-champagne-400/10 animate-float">
-                <svg class="w-7 h-7 text-champagne-500 dark:text-champagne-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                </svg>
-              </div>
-
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                Drop your files into the Atelier
-              </h2>
-              <p class="mt-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                Batch processing supported • Intelligent format auto-detection
-              </p>
-
-              <!-- Direct Native <label for="file-input"> Trigger -->
-              <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <label id="chooseFilesLabel" for="file-input"
-                  class="magnetic-btn btn-luxury-gold inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm shadow-lg cursor-pointer select-none">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                  </svg>
-                  <span>Select Files from Device</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Error / Warning Banner -->
-            <div id="error-banner" class="hidden mt-5 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-200 text-sm flex items-start gap-3">
-              <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-              </svg>
-              <div class="flex-1">
-                <p class="font-semibold">Conversion Notice</p>
-                <p id="error-text" class="text-xs sm:text-sm opacity-90 mt-0.5"></p>
-              </div>
-              <button id="dismiss-error" type="button" aria-label="Dismiss error" class="p-1 rounded-lg hover:bg-rose-500/15 transition-colors cursor-pointer">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            <!-- PANEL 2: ACTIVE WORKSPACE (Completely isolated from #dropZone so zero overlays ever block buttons) -->
-            <div id="workspace" class="hidden space-y-5">
-              <!-- Queue Header -->
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-champagne-400/20">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span id="queue-summary" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200"></span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <label id="addMoreBtn" for="file-input"
-                    class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium bg-champagne-400/15 text-champagne-700 dark:text-champagne-200 hover:bg-champagne-400/25 border border-champagne-400/30 transition-colors select-none">
-                    + Add More
-                  </label>
-                  <button id="clear-all-btn" type="button"
-                    class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200/70 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 hover:text-rose-500 transition-colors">
-                    Clear All
-                  </button>
-                </div>
-              </div>
-
-              <!-- File Queue List -->
-              <ul id="file-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></ul>
-
-              <!-- Target Output Format Selector -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-pearl-100/80 dark:bg-obsidian-950/75 border border-champagne-400/20 space-y-4">
-                <div>
-                  <label class="block text-xs font-mono uppercase tracking-wider text-champagne-600 dark:text-champagne-300 mb-2.5">
-                    Select Output Format
-                  </label>
-                  <div id="format-pills" class="flex flex-wrap gap-2"></div>
-                </div>
-
-                <!-- Image Quality, Exact Dimensions, Max Width & Target Max Size (KB) Options -->
-                <div id="image-options" class="hidden pt-3 border-t border-champagne-400/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div>
-                    <div class="flex items-center justify-between text-xs mb-1.5">
-                      <span class="font-medium text-slate-700 dark:text-slate-300">Image Quality</span>
-                      <span id="quality-label" class="font-mono font-semibold text-champagne-600 dark:text-champagne-300">85%</span>
-                    </div>
-                    <input id="quality-slider" type="range" min="10" max="100" value="85" class="gold-slider w-full" />
-                  </div>
-                  <div>
-                    <label for="exactDimensionsInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                      Exact Dimensions (Optional)
-                    </label>
-                    <input id="exactDimensionsInput" type="text" placeholder="e.g. 512x512"
-                      class="w-full px-3 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-obsidian-900 border border-champagne-400/30 focus:outline-none focus:border-champagne-400" />
-                    <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Optional • e.g. 512x512, 1080x1080</p>
-                  </div>
-                  <div>
-                    <label for="resize-width" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                      Max Width (px, optional)
-                    </label>
-                    <input id="resize-width" type="number" min="32" max="10000" placeholder="Original dimensions"
-                      class="w-full px-3 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-obsidian-900 border border-champagne-400/30 focus:outline-none focus:border-champagne-400" />
-                  </div>
-                  <div>
-                    <label for="target-size-kb" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                      Target Max Size (KB) — Optional
-                    </label>
-                    <input id="target-size-kb" type="number" min="5" step="1" placeholder="e.g. 200 (leave blank for auto)"
-                      class="w-full px-3 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-obsidian-900 border border-champagne-400/30 focus:outline-none focus:border-champagne-400" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Progress Bar -->
-              <div id="progress-section" class="hidden space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span id="progress-status" class="font-medium text-slate-700 dark:text-slate-200">Initializing engine...</span>
-                  <span id="progress-percent" class="font-mono font-semibold text-champagne-600 dark:text-champagne-300">0%</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-obsidian-800 overflow-hidden p-0.5">
-                  <div id="progress-bar" class="h-full rounded-full progress-liquid transition-all duration-300" style="width: 0%"></div>
-                </div>
-              </div>
-
-              <!-- Convert Action Button -->
-              <div class="pt-1">
-                <button id="convert-btn" type="button"
-                  class="magnetic-btn btn-luxury-gold w-full py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl cursor-pointer">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-                  </svg>
-                  <span id="convert-btn-text">Convert Files Now</span>
-                </button>
-              </div>
-
-              <!-- Unobstructed Top-Level Result & Synchronous Download Area -->
-              <div id="resultArea" class="hidden relative z-50 p-4 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-3">
-                <div class="flex items-center justify-between gap-2 text-xs">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-                    <span id="result-filename-label" class="font-mono font-semibold text-emerald-800 dark:text-emerald-200 truncate"></span>
-                  </div>
-                  <span id="result-size-label" class="font-mono text-emerald-700 dark:text-emerald-300 shrink-0"></span>
-                </div>
-
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <!-- Primary Synchronous Blob Download Anchor -->
-                  <a id="downloadBtn" href="#" download=""
-                    class="magnetic-btn relative z-50 flex-1 py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer select-none">
-                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                    </svg>
-                    <span id="download-btn-text">Download Output</span>
-                  </a>
-
-                  <!-- Secondary Save / Share Copy Button for WebView / APK / Mobile -->
-                  <button id="saveFallbackBtn" type="button"
-                    class="relative z-50 py-3.5 px-5 rounded-xl font-semibold text-xs sm:text-sm bg-white/90 dark:bg-obsidian-900 text-slate-800 dark:text-slate-100 border border-emerald-500/35 hover:border-emerald-400 flex items-center justify-center gap-2 transition-all cursor-pointer">
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
-                    </svg>
-                    <span>Save / Share Copy</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Interactive Extracted ZIP Drawer -->
-              <div id="extracted-drawer" class="hidden relative z-40 p-4 sm:p-5 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/30 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-mono uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-300">
-                    Extracted Archive Contents
-                  </h3>
-                  <span id="extracted-count" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
-                </div>
-                <ul id="extracted-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></ul>
-              </div>
-            </div>
-
+      <!-- Active File & Format Config Card -->
+      <div class="glass-card hidden" id="workspaceCard">
+        <div class="file-meta-row">
+          <div>
+            <div class="file-name" id="selectedFileName">document.pdf</div>
+            <div class="file-info" id="selectedFileInfo">PDF • 1.2 MB</div>
           </div>
+          <button class="btn-ghost-sm" id="clearFileBtn">Change</button>
+        </div>
+
+        <label class="field-label" for="targetFormat">Output Format</label>
+        <select id="targetFormat" class="app-select"></select>
+
+        <!-- Image-Only Optional Controls -->
+        <div id="imageOptions" class="sub-panel hidden">
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="imgWidth">Width (px, optional)</label>
+              <input type="number" id="imgWidth" class="app-input" placeholder="e.g. 512" />
+            </div>
+            <div>
+              <label class="field-label" for="imgHeight">Height (px, optional)</label>
+              <input type="number" id="imgHeight" class="app-input" placeholder="e.g. 512" />
+            </div>
+          </div>
+          <label class="field-label" for="targetKb">Max Target Size (KB, optional)</label>
+          <input type="number" id="targetKb" class="app-input" placeholder="e.g. 100 (leave blank for auto)" />
+        </div>
+
+        <button class="btn-gold full-btn" id="convertBtn">Convert Now</button>
+
+        <!-- Progress & Result Box -->
+        <div id="progressWrap" class="progress-wrap hidden">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">Processing locally...</p>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+          <div class="result-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Conversion Ready
+          </div>
+          <div class="result-name" id="outputFileName">output.png</div>
+          <div class="result-size" id="outputFileSize">240 KB</div>
+          <button class="btn-emerald full-btn" id="downloadBtn">Save / Share File</button>
+        </div>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="section-head">Quick Presets</div>
+      <div class="preset-grid">
+        <button class="preset-chip" data-preset="img-512">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Icon 512×512 PNG</span>
+        </button>
+        <button class="preset-chip" data-preset="img-100kb">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span>Compress ≤100KB</span>
+        </button>
+        <button class="preset-chip" data-preset="doc-pdf">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>DOCX / TXT → PDF</span>
+        </button>
+        <button class="preset-chip" data-preset="html-zip">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>HTML → APK ZIP</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: STUDIO (DEDICATED TOOLS) -->
+    <section id="screen-studio" class="screen">
+      <div class="section-head">Choose a Dedicated Tool</div>
+      <div class="tools-grid">
+        <div class="glass-card tool-card" data-accept="image/*">
+          <div class="tool-ico-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <h3>Image Studio</h3>
+          <p>PNG, JPG, WEBP, PDF, Resize & Target KB</p>
+        </div>
+
+        <div class="glass-card tool-card" data-accept=".pdf">
+          <div class="tool-ico-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <h3>PDF Extractor</h3>
+          <p>PDF to PNG Pages or Extracted Text (.txt)</p>
+        </div>
+
+        <div class="glass-card tool-card" data-accept=".docx,.txt,.html,.htm">
+          <div class="tool-ico-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3>Docs & Web</h3>
+          <p>DOCX/TXT/HTML to PDF or Packaged ZIP</p>
+        </div>
+
+        <div class="glass-card tool-card" data-accept=".xlsx,.xls,.csv,.json">
+          <div class="tool-ico-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="3" y1="15" x2="21" y2="15"></line>
+              <line x1="9" y1="9" x2="9" y2="21"></line>
+            </svg>
+          </div>
+          <h3>Data & Sheets</h3>
+          <p>XLSX, CSV & JSON Structured Conversion</p>
+        </div>
+
+        <div class="glass-card tool-card" data-accept="audio/*,video/*">
+          <div class="tool-ico-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+            </svg>
+          </div>
+          <h3>Media Studio</h3>
+          <p>Video Frame Snapshot & Media Packaging</p>
+        </div>
+
+        <div class="glass-card tool-card" data-accept=".zip">
+          <div class="tool-ico-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <h3>ZIP Inspector</h3>
+          <p>Inspect & List Files Inside Archives</p>
         </div>
       </div>
     </section>
 
-    <!-- SUPPORTED CONVERSIONS & FORMATS 6-CARD SHOWCASE GRID -->
-    <section id="formats" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-champagne-400/15 bg-pearl-100/40 dark:bg-obsidian-900/40">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 kinetic-card">
-          <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-300">Complete Capability Suite</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 text-slate-900 dark:text-white">
-            Supported Conversions &amp; Formats
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Six specialized client-side engines unified in one zero-upload atelier. Every format converts instantaneously on your hardware.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Card 1: Images & Graphics -->
-          <article class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/30 flex items-center justify-center text-champagne-600 dark:text-champagne-300 mb-5">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Images &amp; Graphics</h3>
-              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Inter-convert raster formats seamlessly with adjustable compression quality, exact pixel resizing, target KB limits, or multi-image PDF compilation.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-champagne-400/15 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">JPG ↔ PNG</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">WEBP / GIF / BMP</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">Compress &amp; Resize</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">Images → PDF</span>
-            </div>
-          </article>
-
-          <!-- Card 2: PDF Studio -->
-          <article class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/30 flex items-center justify-center text-champagne-600 dark:text-champagne-300 mb-5">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">PDF Studio</h3>
-              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Merge multiple PDF documents into one unified file, render every PDF page to crisp JPG/PNG images, or extract clean plain text.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-champagne-400/15 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">Merge PDFs</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">PDF → JPG / PNG</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">PDF → TXT</span>
-            </div>
-          </article>
-
-          <!-- Card 3: Editorial Documents & HTML -->
-          <article class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/30 flex items-center justify-center text-champagne-600 dark:text-champagne-300 mb-5">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Editorial Documents &amp; HTML</h3>
-              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Transform Word DOCX files to HTML, TXT, or PDF; render TXT/HTML to PDF; or package HTML files directly into clean ZIP archives.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-champagne-400/15 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">DOCX → HTML/TXT/PDF</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">TXT/HTML → PDF</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">HTML → ZIP</span>
-            </div>
-          </article>
-
-          <!-- Card 4: Spreadsheets & Data -->
-          <article class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/30 flex items-center justify-center text-champagne-600 dark:text-champagne-300 mb-5">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0112 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125" />
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Spreadsheets &amp; Data</h3>
-              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Convert Excel workbooks, CSV datasets, and structured JSON arrays bidirectionally with zero loss of tabular integrity.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-champagne-400/15 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">XLSX ↔ CSV</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">XLSX ↔ JSON</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">CSV ↔ JSON</span>
-            </div>
-          </article>
-
-          <!-- Card 5: Audio & Video Extraction -->
-          <article class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/30 flex items-center justify-center text-champagne-600 dark:text-champagne-300 mb-5">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Audio &amp; Video Extraction</h3>
-              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Convert between MP3, WAV, and OGG audio formats or extract high-clarity MP3/WAV audio tracks directly from MP4, WEBM, and MOV videos.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-champagne-400/15 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">MP3 ↔ WAV ↔ OGG</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">Video → MP3</span>
-            </div>
-          </article>
-
-          <!-- Card 6: Universal ZIP Archiver & Extractor -->
-          <article class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/30 flex items-center justify-center text-champagne-600 dark:text-champagne-300 mb-5">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Universal ZIP Archiver &amp; Extractor</h3>
-              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Bundle any files or HTML projects into a single compressed ZIP archive, or inspect and extract individual files from existing ZIP archives.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-champagne-400/15 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">Any File → ZIP</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-champagne-400/10 text-champagne-700 dark:text-champagne-200 border border-champagne-400/20">ZIP → Extract Files</span>
-            </div>
-          </article>
-        </div>
+    <!-- SCREEN 3: HISTORY -->
+    <section id="screen-history" class="screen">
+      <div class="row-between">
+        <div class="section-head">Recent Conversions</div>
+        <button class="btn-ghost-sm" id="clearHistoryBtn">Clear All</button>
       </div>
+      <div id="historyList" class="history-list"></div>
     </section>
 
-    <!-- HOW IT WORKS — 3 SIMPLE STEPS -->
-    <section id="how-it-works" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-champagne-400/15">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-14 kinetic-card">
-          <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-300">Effortless Workflow</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 text-slate-900 dark:text-white">
-            How It Works — 3 Simple Steps
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Zero latency, zero server queues, and complete cryptographic peace of mind.
-          </p>
-        </div>
+    <!-- SCREEN 4: SETTINGS -->
+    <section id="screen-settings" class="screen">
+      <div class="glass-card">
+        <h3 class="card-title">Default Preferences</h3>
+        <label class="field-label" for="defaultQuality">Default Image Quality (%)</label>
+        <input type="number" id="defaultQuality" class="app-input" min="10" max="100" value="88" />
 
-        <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <!-- Connecting Shimmer Beam (Desktop) -->
-          <div class="hidden md:block absolute top-14 left-[16%] right-[16%] h-[2px] timeline-beam z-0"></div>
+        <label class="field-label" for="defaultMaxKb">Auto Target Max KB (Optional)</label>
+        <input type="number" id="defaultMaxKb" class="app-input" placeholder="Leave empty for original size" />
 
-          <!-- Step 1 -->
-          <div class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 text-center relative z-10">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-600 text-obsidian-950 font-display font-bold text-xl flex items-center justify-center shadow-lg shadow-champagne-400/25 mb-5 animate-float">
-              01
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Select or Drop Files</h3>
-            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Drag and drop single or multiple files into the Atelier. Formats are detected automatically in your browser’s local RAM.
-            </p>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 text-center relative z-10">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-600 text-obsidian-950 font-display font-bold text-xl flex items-center justify-center shadow-lg shadow-champagne-400/25 mb-5 animate-float" style="animation-delay: 0.6s;">
-              02
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Choose Target Format</h3>
-            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Pick from curated compatible formats—such as PDF, PNG, HTML to ZIP, CSV, or MP3—and fine-tune quality, dimensions, or max KB size.
-            </p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="kinetic-card tilt-surface luxury-glass rounded-3xl p-6 sm:p-7 text-center relative z-10">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-600 text-obsidian-950 font-display font-bold text-xl flex items-center justify-center shadow-lg shadow-champagne-400/25 mb-5 animate-float" style="animation-delay: 1.2s;">
-              03
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Instant Local Download</h3>
-            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Click Convert and save your transformed file—or batch ZIP bundle—immediately to your device with zero cloud transfer.
-            </p>
-          </div>
-        </div>
+        <button class="btn-gold full-btn" id="saveSettingsBtn">Save Preferences</button>
       </div>
-    </section>
 
-    <!-- FREQUENTLY ASKED QUESTIONS -->
-    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-champagne-400/15 bg-pearl-100/40 dark:bg-obsidian-900/40">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-12 kinetic-card">
-          <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-300">Transparency &amp; Security</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 text-slate-900 dark:text-white">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div class="space-y-4">
-          <details class="kinetic-card luxury-glass rounded-2xl p-5 sm:p-6 group" open>
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-base text-slate-900 dark:text-white">
-              <span>Are my files ever uploaded to any server?</span>
-              <span class="faq-chevron w-7 h-7 rounded-full bg-champagne-400/15 border border-champagne-400/30 text-champagne-600 dark:text-champagne-300 flex items-center justify-center text-lg leading-none transition-transform duration-300 shrink-0">+</span>
-            </summary>
-            <p class="faq-body mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Never. easeExc runs 100% inside your browser using JavaScript and WebAssembly engines. Your documents, photos, spreadsheets, and videos remain strictly on your device at all times.
-            </p>
-          </details>
-
-          <details class="kinetic-card luxury-glass rounded-2xl p-5 sm:p-6 group">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-base text-slate-900 dark:text-white">
-              <span>How do I convert an HTML file to a ZIP archive or extract a ZIP?</span>
-              <span class="faq-chevron w-7 h-7 rounded-full bg-champagne-400/15 border border-champagne-400/30 text-champagne-600 dark:text-champagne-300 flex items-center justify-center text-lg leading-none transition-transform duration-300 shrink-0">+</span>
-            </summary>
-            <p class="faq-body mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Drop one or multiple <code class="font-mono text-champagne-600 dark:text-champagne-300">.html</code> files into the drop zone, choose <strong>ZIP Archive</strong> as the target format, and click Convert to download a clean, ready-to-deploy <code class="font-mono text-champagne-600 dark:text-champagne-300">.zip</code> archive without double-zipping. If you drop an existing <code class="font-mono text-champagne-600 dark:text-champagne-300">.zip</code> file, choose <strong>Extract Files</strong> to unpack and save individual items.
-            </p>
-          </details>
-
-          <details class="kinetic-card luxury-glass rounded-2xl p-5 sm:p-6 group">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-base text-slate-900 dark:text-white">
-              <span>Can I compress images to a specific KB size or exact pixel dimensions?</span>
-              <span class="faq-chevron w-7 h-7 rounded-full bg-champagne-400/15 border border-champagne-400/30 text-champagne-600 dark:text-champagne-300 flex items-center justify-center text-lg leading-none transition-transform duration-300 shrink-0">+</span>
-            </summary>
-            <p class="faq-body mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Yes! When converting images, you can optionally enter a <strong>Target Max Size (KB)</strong> (such as <code class="font-mono text-champagne-600 dark:text-champagne-300">200</code>) or <strong>Exact Dimensions</strong> (such as <code class="font-mono text-champagne-600 dark:text-champagne-300">512x512</code>) to tailor the output file size and resolution.
-            </p>
-          </details>
-
-          <details class="kinetic-card luxury-glass rounded-2xl p-5 sm:p-6 group">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-base text-slate-900 dark:text-white">
-              <span>Is there any file limit, account sign-up, or subscription fee?</span>
-              <span class="faq-chevron w-7 h-7 rounded-full bg-champagne-400/15 border border-champagne-400/30 text-champagne-600 dark:text-champagne-300 flex items-center justify-center text-lg leading-none transition-transform duration-300 shrink-0">+</span>
-            </summary>
-            <p class="faq-body mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              easeExc is completely free with no login, no API keys, and no artificial daily caps—limited only by your device’s available browser memory.
-            </p>
-          </details>
-        </div>
+      <div class="glass-card">
+        <h3 class="card-title">About easeExc</h3>
+        <p class="muted-copy">100% client-side conversion engine. Your files never leave your Android device.</p>
+        <p class="muted-copy" style="margin-top:8px;">Version 2.0 • Native Multi-Screen Edition</p>
       </div>
     </section>
 
   </main>
 
-  <!-- Luxury Footer -->
-  <footer class="relative z-10 border-t border-champagne-400/20 bg-pearl-50/90 dark:bg-obsidian-950/90 backdrop-blur-xl py-10 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>
-        <span class="font-display text-xl font-bold gold-foil-text">easeExc</span>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Private, zero-server file conversion crafted for speed &amp; elegance.
-        </p>
-      </div>
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08zm3.094 8.016a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
-        </svg>
-        <span>Your files never leave your device</span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (() => {
-      // Configure pdf.js worker
-      if (window.pdfjsLib) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      }
-
-      // =========================================================
-      // 1. IN-MEMORY STATE (Strictly zero localStorage)
-      // =========================================================
-      const state = {
-        darkMode: true,
-        files: [],
-        detectedGroup: null,
-        selectedFormat: null,
-        isConverting: false,
-        outputBlob: null,
-        outputFilename: null,
-        persistentBlobUrl: null,
-        precomputedDataUrl: null,
-        extractedEntries: [],
-      };
-
-      // =========================================================
-      // 2. THEME SWITCHER (In-Memory Only)
-      // =========================================================
-      const htmlEl = document.documentElement;
-      const themeToggleBtn = document.getElementById('theme-toggle');
-      const themeThumb = document.getElementById('theme-thumb');
-      const iconMoon = document.getElementById('icon-moon');
-      const iconSun = document.getElementById('icon-sun');
-
-      function applyTheme() {
-        if (state.darkMode) {
-          htmlEl.classList.add('dark');
-          themeThumb.classList.add('translate-x-6');
-          themeThumb.classList.remove('translate-x-0');
-          iconMoon.classList.remove('hidden');
-          iconSun.classList.add('hidden');
-        } else {
-          htmlEl.classList.remove('dark');
-          themeThumb.classList.remove('translate-x-6');
-          themeThumb.classList.add('translate-x-0');
-          iconMoon.classList.add('hidden');
-          iconSun.classList.remove('hidden');
-        }
-      }
-
-      themeToggleBtn.addEventListener('click', () => {
-        state.darkMode = !state.darkMode;
-        applyTheme();
-      });
-
-      // =========================================================
-      // 3. AMBIENT 2D GOLD-DUST & SILK-AURORA PARTICLE CANVAS
-      // =========================================================
-      const canvas = document.getElementById('luxury-canvas');
-      const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      const pointer = { x: width * 0.5, y: height * 0.35 };
-      window.addEventListener('mousemove', (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-      }, { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) {
-          pointer.x = e.touches[0].clientX;
-          pointer.y = e.touches[0].clientY;
-        }
-      }, { passive: true });
-
-      const particleCount = width < 640 ? 45 : 85;
-      const particles = Array.from({ length: particleCount }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 0.9 + Math.random() * 2.2,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -0.15 - Math.random() * 0.35,
-        alpha: 0.2 + Math.random() * 0.65,
-        pulse: Math.random() * Math.PI * 2,
-      }));
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }, { passive: true });
-
-      function animateParticles() {
-        ctx.clearRect(0, 0, width, height);
-
-        // Soft Silk-Aurora Radial Glow following pointer
-        const grad = ctx.createRadialGradient(pointer.x, pointer.y, 10, pointer.x, pointer.y, Math.max(width, height) * 0.45);
-        if (state.darkMode) {
-          grad.addColorStop(0, 'rgba(212, 175, 55, 0.11)');
-          grad.addColorStop(0.5, 'rgba(181, 144, 36, 0.04)');
-          grad.addColorStop(1, 'rgba(7, 8, 12, 0)');
-        } else {
-          grad.addColorStop(0, 'rgba(212, 175, 55, 0.16)');
-          grad.addColorStop(0.5, 'rgba(232, 206, 122, 0.06)');
-          grad.addColorStop(1, 'rgba(251, 249, 245, 0)');
-        }
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-
-        // Floating Gold Dust Motes
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.pulse += 0.025;
-          p.x += p.vx;
-          p.y += p.vy;
-
-          // Subtle magnetic drift near cursor
-          const dx = pointer.x - p.x;
-          const dy = pointer.y - p.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 180 && dist > 1) {
-            p.x -= (dx / dist) * 0.35;
-            p.y -= (dy / dist) * 0.35;
-          }
-
-          if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
-          if (p.x < -10) p.x = width + 10;
-          if (p.x > width + 10) p.x = -10;
-
-          const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = state.darkMode
-            ? `rgba(247, 231, 180, ${currentAlpha.toFixed(3)})`
-            : `rgba(181, 144, 36, ${(currentAlpha * 0.85).toFixed(3)})`;
-          ctx.fill();
-        }
-
-        requestAnimationFrame(animateParticles);
-      }
-      requestAnimationFrame(animateParticles);
-
-      // =========================================================
-      // 4. 3D PERSPECTIVE TILT, MAGNETIC BUTTONS & SCROLL REVEAL
-      // =========================================================
-      document.querySelectorAll('.tilt-surface').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mx', `${x}px`);
-          card.style.setProperty('--my', `${y}px`);
-
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const maxTilt = card.id === 'converter-card' ? 2.5 : 7.5;
-          const rotateX = ((y - centerY) / centerY) * -maxTilt;
-          const rotateY = ((x - centerX) / centerX) * maxTilt;
-          card.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-        }, { passive: true });
-
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-        });
-      });
-
-      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = 'translate(0px, 0px)';
-        });
-      });
-
-      const kineticCards = Array.from(document.querySelectorAll('.kinetic-card'));
-      if ('IntersectionObserver' in window) {
-        kineticCards.forEach((el) => el.classList.add('pre-reveal'));
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry, idx) => {
-            if (entry.isIntersecting) {
-              setTimeout(() => {
-                entry.target.classList.remove('pre-reveal');
-              }, idx * 70);
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-        kineticCards.forEach((el) => observer.observe(el));
-      }
-      setTimeout(() => {
-        kineticCards.forEach((el) => el.classList.remove('pre-reveal'));
-      }, 900);
-
-      // =========================================================
-      // 5. TOAST & ERROR HELPERS
-      // =========================================================
-      const toastContainer = document.getElementById('toast-container');
-      function showToast(title, message) {
-        const toast = document.createElement('div');
-        toast.className = 'pointer-events-auto luxury-glass rounded-2xl p-4 shadow-2xl border border-champagne-400/40 flex items-start gap-3 transform translate-y-4 opacity-0 transition-all duration-300';
-        toast.innerHTML = `
-          <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-500 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-            </svg>
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-bold text-slate-900 dark:text-white">${title}</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 truncate">${message}</p>
-          </div>
-        `;
-        toastContainer.appendChild(toast);
-        requestAnimationFrame(() => {
-          toast.classList.remove('translate-y-4', 'opacity-0');
-        });
-        setTimeout(() => {
-          toast.classList.add('translate-y-4', 'opacity-0');
-          setTimeout(() => toast.remove(), 300);
-        }, 3800);
-      }
-
-      const errorBanner = document.getElementById('error-banner');
-      const errorText = document.getElementById('error-text');
-      function showError(msg) {
-        errorText.textContent = msg;
-        errorBanner.classList.remove('hidden');
-      }
-      function hideError() {
-        errorBanner.classList.add('hidden');
-      }
-      document.getElementById('dismiss-error').addEventListener('click', hideError);
-
-      // =========================================================
-      // 6. FORMAT DETECTION & COMPATIBILITY MATRIX
-      // =========================================================
-      const FORMAT_GROUPS = {
-        image: {
-          exts: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'],
-          outputs: [
-            { id: 'jpg', label: 'JPG' },
-            { id: 'png', label: 'PNG' },
-            { id: 'webp', label: 'WEBP' },
-            { id: 'bmp', label: 'BMP' },
-            { id: 'gif', label: 'GIF' },
-            { id: 'pdf', label: 'PDF' },
-            { id: 'zip', label: 'ZIP' },
-          ],
-        },
-        pdf: {
-          exts: ['pdf'],
-          outputs: [
-            { id: 'jpg', label: 'JPG (Pages)' },
-            { id: 'png', label: 'PNG (Pages)' },
-            { id: 'txt', label: 'TXT (Text)' },
-            { id: 'merge-pdf', label: 'Merge PDF', minFiles: 2 },
-            { id: 'zip', label: 'ZIP' },
-          ],
-        },
-        docx: {
-          exts: ['docx'],
-          outputs: [
-            { id: 'pdf', label: 'PDF' },
-            { id: 'html', label: 'HTML' },
-            { id: 'txt', label: 'TXT' },
-            { id: 'zip', label: 'ZIP' },
-          ],
-        },
-        html: {
-          exts: ['html', 'htm'],
-          outputs: [
-            { id: 'zip', label: 'ZIP Archive' },
-            { id: 'pdf', label: 'PDF' },
-            { id: 'txt', label: 'TXT' },
-          ],
-        },
-        txt: {
-          exts: ['txt'],
-          outputs: [
-            { id: 'pdf', label: 'PDF' },
-            { id: 'html', label: 'HTML' },
-            { id: 'zip', label: 'ZIP' },
-          ],
-        },
-        sheet: {
-          exts: ['xlsx', 'xls', 'csv', 'json'],
-          outputs: [
-            { id: 'xlsx', label: 'XLSX' },
-            { id: 'csv', label: 'CSV' },
-            { id: 'json', label: 'JSON' },
-            { id: 'zip', label: 'ZIP' },
-          ],
-        },
-        audio: {
-          exts: ['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac'],
-          outputs: [
-            { id: 'mp3', label: 'MP3' },
-            { id: 'wav', label: 'WAV' },
-            { id: 'ogg', label: 'OGG' },
-            { id: 'zip', label: 'ZIP' },
-          ],
-        },
-        video: {
-          exts: ['mp4', 'webm', 'mov', 'mkv', 'avi'],
-          outputs: [
-            { id: 'mp3', label: 'Extract MP3' },
-            { id: 'wav', label: 'Extract WAV' },
-            { id: 'zip', label: 'ZIP' },
-          ],
-        },
-        zip: {
-          exts: ['zip'],
-          outputs: [
-            { id: 'extract-zip', label: 'Extract Files' },
-          ],
-        },
-        mixed: {
-          exts: [],
-          outputs: [
-            { id: 'zip', label: 'Bundle into ZIP' },
-          ],
-        },
-      };
-
-      function getExt(filename) {
-        const parts = filename.split('.');
-        return parts.length > 1 ? parts.pop().toLowerCase() : '';
-      }
-
-      function baseName(filename) {
-        return filename.replace(/\.[^/.]+$/, '');
-      }
-
-      function detectGroupForExt(ext) {
-        for (const [group, cfg] of Object.entries(FORMAT_GROUPS)) {
-          if (cfg.exts.includes(ext)) return group;
-        }
-        return null;
-      }
-
-      function formatBytes(bytes) {
-        if (bytes === 0) return '0 B';
-        const k = 1024;
-        const sizes = ['B', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
-      }
-
-      // =========================================================
-      // 7. STRICTLY ISOLATED FILE SELECTION & WORKSPACE UI
-      // =========================================================
-      const dropZone = document.getElementById('dropZone');
-      const fileInput = document.getElementById('file-input');
-      const chooseFilesLabel = document.getElementById('chooseFilesLabel');
-      const addMoreBtn = document.getElementById('addMoreBtn');
-      const clearAllBtn = document.getElementById('clear-all-btn');
-      const workspace = document.getElementById('workspace');
-      const queueSummary = document.getElementById('queue-summary');
-      const fileListEl = document.getElementById('file-list');
-      const formatPillsEl = document.getElementById('format-pills');
-      const imageOptionsEl = document.getElementById('image-options');
-      const qualitySlider = document.getElementById('quality-slider');
-      const qualityLabel = document.getElementById('quality-label');
-      const exactDimensionsInput = document.getElementById('exactDimensionsInput');
-      const resizeWidthInput = document.getElementById('resize-width');
-      const targetSizeKbInput = document.getElementById('target-size-kb');
-      const progressSection = document.getElementById('progress-section');
-      const progressStatus = document.getElementById('progress-status');
-      const progressPercent = document.getElementById('progress-percent');
-      const progressBar = document.getElementById('progress-bar');
-      const convertBtn = document.getElementById('convert-btn');
-      const convertBtnText = document.getElementById('convert-btn-text');
-      const resultArea = document.getElementById('resultArea');
-      const resultFilenameLabel = document.getElementById('result-filename-label');
-      const resultSizeLabel = document.getElementById('result-size-label');
-      const downloadBtn = document.getElementById('downloadBtn');
-      const downloadBtnText = document.getElementById('download-btn-text');
-      const saveFallbackBtn = document.getElementById('saveFallbackBtn');
-      const extractedDrawer = document.getElementById('extracted-drawer');
-      const extractedCount = document.getElementById('extracted-count');
-      const extractedList = document.getElementById('extracted-list');
-
-      // Reset fileInput value before opening so re-selecting the exact same file always triggers 'change'
-      chooseFilesLabel.addEventListener('click', () => {
-        fileInput.value = '';
-      });
-      addMoreBtn.addEventListener('click', () => {
-        fileInput.value = '';
-      });
-
-      // Clicking anywhere inside dropZone (outside the label itself) also opens the file picker cleanly
-      dropZone.addEventListener('click', (e) => {
-        if (e.target === chooseFilesLabel || chooseFilesLabel.contains(e.target)) return;
-        fileInput.value = '';
-        fileInput.click();
-      });
-
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files.length > 0) {
-          addFilesToQueue(e.target.files);
-          fileInput.value = '';
-        }
-      });
-
-      // Drag-and-Drop Handlers on #dropZone
-      ['dragenter', 'dragover'].forEach((evtName) => {
-        dropZone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          dropZone.classList.add('drop-zone-active');
-        });
-      });
-
-      ['dragleave', 'drop'].forEach((evtName) => {
-        dropZone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          dropZone.classList.remove('drop-zone-active');
-        });
-      });
-
-      dropZone.addEventListener('drop', (e) => {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-          addFilesToQueue(e.dataTransfer.files);
-        }
-      });
-
-      clearAllBtn.addEventListener('click', () => {
-        state.files = [];
-        state.detectedGroup = null;
-        state.selectedFormat = null;
-        fileInput.value = '';
-        hideError();
-        resetOutputState();
-        renderQueue();
-      });
-
-      qualitySlider.addEventListener('input', () => {
-        qualityLabel.textContent = `${qualitySlider.value}%`;
-      });
-
-      function resetOutputState() {
-        if (state.persistentBlobUrl) {
-          URL.revokeObjectURL(state.persistentBlobUrl);
-        }
-        state.outputBlob = null;
-        state.outputFilename = null;
-        state.persistentBlobUrl = null;
-        state.precomputedDataUrl = null;
-        state.extractedEntries = [];
-        downloadBtn.setAttribute('href', '#');
-        downloadBtn.setAttribute('download', '');
-        resultArea.classList.add('hidden');
-        progressSection.classList.add('hidden');
-        extractedDrawer.classList.add('hidden');
-        progressBar.style.width = '0%';
-      }
-
-      function addFilesToQueue(fileList) {
-        hideError();
-        resetOutputState();
-        const incoming = Array.from(fileList || []);
-        if (!incoming.length) return;
-
-        const unsupported = [];
-        for (const file of incoming) {
-          const ext = getExt(file.name);
-          const group = detectGroupForExt(ext);
-          if (!group) {
-            unsupported.push(file.name);
-            continue;
-          }
-          state.files.push({
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-            file,
-            ext,
-            group,
-          });
-        }
-
-        if (unsupported.length > 0) {
-          showError(`Unsupported file type skipped: ${unsupported.join(', ')}`);
-        }
-
-        renderQueue();
-      }
-
-      function renderQueue() {
-        if (state.files.length === 0) {
-          // Show #dropZone and completely hide #workspace
-          dropZone.classList.remove('hidden');
-          workspace.classList.add('hidden');
-          return;
-        }
-
-        // Completely hide #dropZone so zero overlays can ever intercept clicks in #workspace
-        dropZone.classList.add('hidden');
-        workspace.classList.remove('hidden');
-
-        const totalBytes = state.files.reduce((acc, item) => acc + item.file.size, 0);
-        queueSummary.textContent = `${state.files.length} file${state.files.length > 1 ? 's' : ''} queued (${formatBytes(totalBytes)})`;
-
-        // Render File List
-        fileListEl.innerHTML = '';
-        state.files.forEach((item) => {
-          const li = document.createElement('li');
-          li.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-obsidian-900/80 border border-champagne-400/20 text-xs';
-          li.innerHTML = `
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="px-2 py-0.5 rounded-md font-mono font-semibold uppercase text-[10px] bg-champagne-400/15 text-champagne-700 dark:text-champagne-200 border border-champagne-400/30 shrink-0">
-                ${item.ext}
-              </span>
-              <span class="truncate font-medium text-slate-800 dark:text-slate-100">${item.file.name}</span>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${formatBytes(item.file.size)}</span>
-              <button type="button" data-remove-id="${item.id}" aria-label="Remove file"
-                class="p-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-          `;
-          fileListEl.appendChild(li);
-        });
-
-        fileListEl.querySelectorAll('[data-remove-id]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-remove-id');
-            state.files = state.files.filter((f) => f.id !== id);
-            resetOutputState();
-            renderQueue();
-          });
-        });
-
-        // Determine unified group or mixed bundle
-        const uniqueGroups = [...new Set(state.files.map((f) => f.group))];
-        state.detectedGroup = uniqueGroups.length === 1 ? uniqueGroups[0] : 'mixed';
-
-        const availableOutputs = (FORMAT_GROUPS[state.detectedGroup]?.outputs || []).filter(
-          (opt) => !opt.minFiles || state.files.length >= opt.minFiles
-        );
-
-        if (!availableOutputs.some((o) => o.id === state.selectedFormat)) {
-          state.selectedFormat = availableOutputs[0]?.id || null;
-        }
-
-        // Render Format Pills
-        formatPillsEl.innerHTML = '';
-        availableOutputs.forEach((opt) => {
-          const isSelected = opt.id === state.selectedFormat;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = opt.label;
-          btn.className = isSelected
-            ? 'px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-champagne-200 via-champagne-400 to-champagne-500 text-obsidian-950 shadow-md shadow-champagne-400/25 transition-all cursor-pointer'
-            : 'px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-200 border border-champagne-400/25 hover:border-champagne-400 transition-all cursor-pointer';
-          btn.addEventListener('click', () => {
-            state.selectedFormat = opt.id;
-            resetOutputState();
-            renderQueue();
-          });
-          formatPillsEl.appendChild(btn);
-        });
-
-        // Show image options only for image conversions (not ZIP packaging)
-        if (state.detectedGroup === 'image' && state.selectedFormat !== 'zip') {
-          imageOptionsEl.classList.remove('hidden');
-        } else {
-          imageOptionsEl.classList.add('hidden');
-        }
-      }
-
-      function updateProgress(pct, statusText) {
-        progressSection.classList.remove('hidden');
-        progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-        progressPercent.textContent = `${Math.round(pct)}%`;
-        if (statusText) progressStatus.textContent = statusText;
-      }
-
-      // =========================================================
-      // 8. SYNCHRONOUS GESTURE-PRESERVED DOWNLOAD ENGINE
-      // =========================================================
-      function blobToDataURL(blob) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(blob);
-        });
-      }
-
-      function bindDownloadOutput(blob, filename) {
-        if (state.persistentBlobUrl) {
-          URL.revokeObjectURL(state.persistentBlobUrl);
-        }
-        const blobUrl = URL.createObjectURL(blob);
-        state.outputBlob = blob;
-        state.outputFilename = filename;
-        state.persistentBlobUrl = blobUrl;
-        state.precomputedDataUrl = null;
-
-        // Bind persistent Blob URL directly onto visible <a id="downloadBtn">
-        downloadBtn.href = blobUrl;
-        downloadBtn.download = filename;
-
-        resultFilenameLabel.textContent = filename;
-        resultSizeLabel.textContent = formatBytes(blob.size);
-        downloadBtnText.textContent = `Download ${filename} (${formatBytes(blob.size)})`;
-        resultArea.classList.remove('hidden');
-
-        // Pre-compute Data URL in the background for Android WebView / APK Save/Share fallback
-        if (blob.size <= 18 * 1024 * 1024) {
-          blobToDataURL(blob)
-            .then((dataUrl) => {
-              if (state.outputBlob === blob) {
-                state.precomputedDataUrl = dataUrl;
-              }
-            })
-            .catch(() => {});
-        }
-      }
-
-      // Synchronous click handler on #downloadBtn: preserves user-gesture token 100%
-      downloadBtn.addEventListener('click', (e) => {
-        if (!state.outputBlob || !state.outputFilename || !state.persistentBlobUrl) {
-          e.preventDefault();
-          return;
-        }
-        // Let the native <a href="blob:..." download="..."> proceed synchronously without async interruption
-        showToast('Downloading File', `${state.outputFilename} (${formatBytes(state.outputBlob.size)})`);
-      });
-
-      // Secondary Save / Share Copy button for Android WebView / APK / Mobile Safari
-      saveFallbackBtn.addEventListener('click', () => {
-        if (!state.outputBlob || !state.outputFilename) return;
-
-        // 1. Try native Web Share API synchronously if supported for files
-        try {
-          const fileObj = new File([state.outputBlob], state.outputFilename, {
-            type: state.outputBlob.type || 'application/octet-stream',
-          });
-          if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
-            navigator.share({
-              files: [fileObj],
-              title: state.outputFilename,
-            }).catch(() => {});
-            return;
-          }
-        } catch (_) {}
-
-        // 2. Synchronous Data URL or Blob URL trigger / new-tab open for WebView DownloadListener
-        const targetHref = state.precomputedDataUrl || state.persistentBlobUrl;
-        if (targetHref) {
-          const tempAnchor = document.createElement('a');
-          tempAnchor.href = targetHref;
-          tempAnchor.download = state.outputFilename;
-          tempAnchor.target = '_blank';
-          tempAnchor.rel = 'noopener';
-          document.body.appendChild(tempAnchor);
-          tempAnchor.click();
-          document.body.removeChild(tempAnchor);
-          showToast('Save Triggered', `Saving ${state.outputFilename}...`);
-        }
-      });
-
-      function triggerSynchronousBlobSave(blob, filename) {
-        const blobUrl = URL.createObjectURL(blob);
-        const tempLink = document.createElement('a');
-        tempLink.href = blobUrl;
-        tempLink.download = filename;
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-        showToast('Downloading File', `${filename} (${formatBytes(blob.size)})`);
-      }
-
-      function renderExtractedDrawer(entries) {
-        extractedDrawer.classList.remove('hidden');
-        extractedCount.textContent = `${entries.length} file${entries.length > 1 ? 's' : ''}`;
-        extractedList.innerHTML = '';
-        entries.forEach((entry, idx) => {
-          const li = document.createElement('li');
-          li.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/80 dark:bg-obsidian-900/80 border border-emerald-500/20 text-xs';
-          li.innerHTML = `
-            <span class="truncate font-medium text-slate-800 dark:text-slate-100">${entry.path}</span>
-            <button type="button" data-dl-entry="${idx}"
-              class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-700 dark:text-emerald-200 font-semibold shrink-0 transition-colors cursor-pointer">
-              Save (${formatBytes(entry.blob.size)})
-            </button>
-          `;
-          extractedList.appendChild(li);
-        });
-
-        extractedList.querySelectorAll('[data-dl-entry]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-dl-entry'));
-            const item = state.extractedEntries[idx];
-            if (item) triggerSynchronousBlobSave(item.blob, item.name);
-          });
-        });
-      }
-
-      // =========================================================
-      // 9. CLIENT-SIDE CONVERSION ENGINES
-      // =========================================================
-
-      // Parse optional exact dimensions (e.g. "512x512", "1080X1080", "800*600")
-      function parseExactDimensions(raw) {
-        if (!raw || typeof raw !== 'string') return null;
-        const match = raw.trim().match(/^(\d+)\s*[xX*,\s]\s*(\d+)$/);
-        if (!match) return null;
-        const w = parseInt(match[1], 10);
-        const h = parseInt(match[2], 10);
-        if (w >= 1 && h >= 1 && w <= 12000 && h <= 12000) {
-          return { width: w, height: h };
-        }
-        return null;
-      }
-
-      function loadImageFromFile(file) {
-        return new Promise((resolve, reject) => {
-          const url = URL.createObjectURL(file);
-          const img = new Image();
-          img.onload = () => {
-            URL.revokeObjectURL(url);
-            resolve(img);
-          };
-          img.onerror = () => {
-            URL.revokeObjectURL(url);
-            reject(new Error(`Could not decode image: ${file.name}`));
-          };
-          img.src = url;
-        });
-      }
-
-      function canvasToBmpBlob(cvs) {
-        const w = cvs.width;
-        const h = cvs.height;
-        const imgData = cvs.getContext('2d').getImageData(0, 0, w, h).data;
-        const rowBytes = Math.ceil((w * 3) / 4) * 4;
-        const pixelArraySize = rowBytes * h;
-        const fileSize = 54 + pixelArraySize;
-        const buffer = new ArrayBuffer(fileSize);
-        const view = new DataView(buffer);
-
-        view.setUint16(0, 0x4d42, true); // 'BM'
-        view.setUint32(2, fileSize, true);
-        view.setUint32(10, 54, true);
-        view.setUint32(14, 40, true);
-        view.setInt32(18, w, true);
-        view.setInt32(22, h, true);
-        view.setUint16(26, 1, true);
-        view.setUint16(28, 24, true);
-        view.setUint32(34, pixelArraySize, true);
-
-        let offset = 54;
-        for (let y = h - 1; y >= 0; y--) {
-          for (let x = 0; x < w; x++) {
-            const i = (y * w + x) * 4;
-            view.setUint8(offset++, imgData[i + 2]); // B
-            view.setUint8(offset++, imgData[i + 1]); // G
-            view.setUint8(offset++, imgData[i]);     // R
-          }
-          while ((offset - 54) % rowBytes !== 0) {
-            view.setUint8(offset++, 0);
-          }
-        }
-        return new Blob([buffer], { type: 'image/bmp' });
-      }
-
-      // Encode Canvas with optional Exact Dimensions, Max Width, and Target Max KB Binary Compression
-      async function encodeCanvasWithConstraints(img, targetExt, baseQuality, exactDims, maxW, targetKB) {
-        const mimeMap = {
-          jpg: 'image/jpeg',
-          png: 'image/png',
-          webp: 'image/webp',
-          gif: 'image/gif',
-          bmp: 'image/bmp',
-        };
-        const mime = mimeMap[targetExt] || 'image/png';
-        const isLossy = targetExt === 'jpg' || targetExt === 'webp';
-
-        let targetW = img.naturalWidth || img.width;
-        let targetH = img.naturalHeight || img.height;
-
-        if (exactDims) {
-          targetW = exactDims.width;
-          targetH = exactDims.height;
-        } else if (maxW && maxW > 0 && targetW > maxW) {
-          const ratio = maxW / targetW;
-          targetW = Math.round(targetW * ratio);
-          targetH = Math.round(targetH * ratio);
-        }
-
-        const renderBlob = (w, h, q) =>
-          new Promise((resolve) => {
-            const cvs = document.createElement('canvas');
-            cvs.width = Math.max(1, Math.round(w));
-            cvs.height = Math.max(1, Math.round(h));
-            const c = cvs.getContext('2d');
-            c.imageSmoothingEnabled = true;
-            c.imageSmoothingQuality = 'high';
-            if (targetExt === 'jpg' || targetExt === 'bmp') {
-              c.fillStyle = '#FFFFFF';
-              c.fillRect(0, 0, cvs.width, cvs.height);
-            }
-            c.drawImage(img, 0, 0, cvs.width, cvs.height);
-
-            if (targetExt === 'bmp') {
-              resolve(canvasToBmpBlob(cvs));
-              return;
-            }
-            cvs.toBlob((b) => resolve(b), mime, q);
-          });
-
-        let blob = await renderBlob(targetW, targetH, baseQuality);
-
-        // Optional Target Max KB Compression
-        if (targetKB && targetKB > 0 && blob) {
-          const maxBytes = targetKB * 1024;
-          if (blob.size > maxBytes) {
-            if (isLossy) {
-              let low = 0.05;
-              let high = 0.96;
-              let bestBlob = blob;
-              for (let step = 0; step < 12; step++) {
-                const mid = (low + high) / 2;
-                const candidate = await renderBlob(targetW, targetH, mid);
-                if (candidate && candidate.size <= maxBytes) {
-                  bestBlob = candidate;
-                  low = mid;
-                } else {
-                  high = mid;
-                }
-              }
-              blob = bestBlob;
-            }
-
-            // Progressive dimension scaling if still above targetKB (or lossless PNG/BMP/GIF)
-            let scale = 0.9;
-            let attempts = 0;
-            while (blob && blob.size > maxBytes && attempts < 10) {
-              targetW = Math.max(16, Math.round(targetW * scale));
-              targetH = Math.max(16, Math.round(targetH * scale));
-              blob = await renderBlob(targetW, targetH, isLossy ? 0.65 : baseQuality);
-              attempts++;
-            }
-          }
-        }
-
-        return blob;
-      }
-
-      // Engine A: Images & Batch Images -> PDF
-      async function convertImages(items, outFormat) {
-        const quality = Number(qualitySlider.value) / 100;
-        const exactDims = parseExactDimensions(exactDimensionsInput.value);
-        const maxW = Number(resizeWidthInput.value) || null;
-        const targetKB = Number(targetSizeKbInput.value) || null;
-
-        if (outFormat === 'pdf') {
-          if (!window.jspdf) throw new Error('jsPDF library failed to load. Please check your internet connection.');
-          const { jsPDF } = window.jspdf;
-          let doc = null;
-
-          for (let i = 0; i < items.length; i++) {
-            updateProgress(((i + 0.5) / items.length) * 90, `Embedding image ${i + 1} of ${items.length} into PDF...`);
-            const img = await loadImageFromFile(items[i].file);
-            const jpgBlob = await encodeCanvasWithConstraints(img, 'jpg', quality, exactDims, maxW, targetKB);
-            const dataUrl = await blobToDataURL(jpgBlob);
-
-            const tmpImg = await loadImageFromFile(new File([jpgBlob], 'page.jpg', { type: 'image/jpeg' }));
-            const w = tmpImg.naturalWidth || tmpImg.width;
-            const h = tmpImg.naturalHeight || tmpImg.height;
-            const orientation = w > h ? 'l' : 'p';
-
-            if (i === 0) {
-              doc = new jsPDF({ orientation, unit: 'px', format: [w, h] });
-            } else {
-              doc.addPage([w, h], orientation);
-            }
-            doc.addImage(dataUrl, 'JPEG', 0, 0, w, h);
-          }
-
-          const pdfBlob = doc.output('blob');
-          const outName = items.length === 1 ? `${baseName(items[0].file.name)}.pdf` : 'easeExc-images.pdf';
-          return { blob: pdfBlob, filename: outName };
-        }
-
-        if (items.length === 1) {
-          updateProgress(55, `Transforming ${items[0].file.name} to ${outFormat.toUpperCase()}...`);
-          const img = await loadImageFromFile(items[0].file);
-          const blob = await encodeCanvasWithConstraints(img, outFormat, quality, exactDims, maxW, targetKB);
-          return { blob, filename: `${baseName(items[0].file.name)}.${outFormat}` };
-        }
-
-        if (!window.JSZip) throw new Error('JSZip library failed to load.');
-        const zip = new window.JSZip();
-        const usedNames = new Set();
-        for (let i = 0; i < items.length; i++) {
-          updateProgress(((i + 0.5) / items.length) * 85, `Converting image ${i + 1} of ${items.length}...`);
-          const img = await loadImageFromFile(items[i].file);
-          const blob = await encodeCanvasWithConstraints(img, outFormat, quality, exactDims, maxW, targetKB);
-          let name = `${baseName(items[i].file.name)}.${outFormat}`;
-          let counter = 1;
-          while (usedNames.has(name)) {
-            name = `${baseName(items[i].file.name)}_${counter++}.${outFormat}`;
-          }
-          usedNames.add(name);
-          zip.file(name, blob);
-        }
-
-        updateProgress(95, 'Packaging converted images into ZIP...');
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
-        return { blob: zipBlob, filename: `easeExc-${outFormat}-batch.zip` };
-      }
-
-      // Engine B: PDF Studio (PDF -> JPG/PNG, PDF -> TXT, Merge PDFs)
-      async function convertPdfs(items, outFormat) {
-        if (!window.pdfjsLib) throw new Error('pdf.js library failed to load.');
-
-        if (outFormat === 'merge-pdf') {
-          if (!window.jspdf) throw new Error('jsPDF library failed to load.');
-          const { jsPDF } = window.jspdf;
-          let doc = null;
-          let pageCounter = 0;
-
-          for (let fIdx = 0; fIdx < items.length; fIdx++) {
-            const arrayBuf = await items[fIdx].file.arrayBuffer();
-            const pdf = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
-            for (let p = 1; p <= pdf.numPages; p++) {
-              updateProgress(
-                ((fIdx + p / pdf.numPages) / items.length) * 90,
-                `Merging PDF ${fIdx + 1}/${items.length} — Page ${p}/${pdf.numPages}...`
-              );
-              const page = await pdf.getPage(p);
-              const viewport = page.getViewport({ scale: 1.8 });
-              const cvs = document.createElement('canvas');
-              cvs.width = viewport.width;
-              cvs.height = viewport.height;
-              await page.render({ canvasContext: cvs.getContext('2d'), viewport }).promise;
-
-              const imgData = cvs.toDataURL('image/jpeg', 0.92);
-              const orientation = viewport.width > viewport.height ? 'l' : 'p';
-              if (pageCounter === 0) {
-                doc = new jsPDF({ orientation, unit: 'px', format: [viewport.width, viewport.height] });
-              } else {
-                doc.addPage([viewport.width, viewport.height], orientation);
-              }
-              doc.addImage(imgData, 'JPEG', 0, 0, viewport.width, viewport.height);
-              pageCounter++;
-            }
-          }
-          return { blob: doc.output('blob'), filename: 'easeExc-merged.pdf' };
-        }
-
-        if (outFormat === 'txt') {
-          let combinedText = '';
-          for (let fIdx = 0; fIdx < items.length; fIdx++) {
-            const arrayBuf = await items[fIdx].file.arrayBuffer();
-            const pdf = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
-            if (items.length > 1) {
-              combinedText += `=== ${items[fIdx].file.name} ===\n\n`;
-            }
-            for (let p = 1; p <= pdf.numPages; p++) {
-              updateProgress(((fIdx + p / pdf.numPages) / items.length) * 90, `Extracting text page ${p}/${pdf.numPages}...`);
-              const page = await pdf.getPage(p);
-              const content = await page.getTextContent();
-              const pageText = content.items.map((it) => it.str).join(' ');
-              combinedText += `--- Page ${p} ---\n${pageText}\n\n`;
-            }
-          }
-          const blob = new Blob([combinedText], { type: 'text/plain;charset=utf-8' });
-          const outName = items.length === 1 ? `${baseName(items[0].file.name)}.txt` : 'easeExc-extracted-text.txt';
-          return { blob, filename: outName };
-        }
-
-        const mime = outFormat === 'png' ? 'image/png' : 'image/jpeg';
-        const renderedPages = [];
-        for (let fIdx = 0; fIdx < items.length; fIdx++) {
-          const arrayBuf = await items[fIdx].file.arrayBuffer();
-          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
-          const stem = baseName(items[fIdx].file.name);
-          for (let p = 1; p <= pdf.numPages; p++) {
-            updateProgress(
-              ((fIdx + p / pdf.numPages) / items.length) * 88,
-              `Rendering ${items[fIdx].file.name} — Page ${p}/${pdf.numPages}...`
-            );
-            const page = await pdf.getPage(p);
-            const viewport = page.getViewport({ scale: 2.0 });
-            const cvs = document.createElement('canvas');
-            cvs.width = viewport.width;
-            cvs.height = viewport.height;
-            const c = cvs.getContext('2d');
-            if (outFormat === 'jpg') {
-              c.fillStyle = '#FFFFFF';
-              c.fillRect(0, 0, cvs.width, cvs.height);
-            }
-            await page.render({ canvasContext: c, viewport }).promise;
-            const blob = await new Promise((res) => cvs.toBlob(res, mime, 0.92));
-            renderedPages.push({
-              name: `${stem}-page-${String(p).padStart(2, '0')}.${outFormat}`,
-              blob,
-            });
-          }
-        }
-
-        if (renderedPages.length === 1) {
-          return { blob: renderedPages[0].blob, filename: renderedPages[0].name };
-        }
-
-        if (!window.JSZip) throw new Error('JSZip library failed to load.');
-        const zip = new window.JSZip();
-        renderedPages.forEach((p) => zip.file(p.name, p.blob));
-        updateProgress(95, 'Packaging PDF pages into ZIP...');
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
-        const zipName = items.length === 1 ? `${baseName(items[0].file.name)}-pages.zip` : 'easeExc-pdf-pages.zip';
-        return { blob: zipBlob, filename: zipName };
-      }
-
-      function textToPdfBlob(text) {
-        if (!window.jspdf) throw new Error('jsPDF library failed to load.');
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-        const margin = 48;
-        const maxWidth = doc.internal.pageSize.getWidth() - margin * 2;
-        const pageHeight = doc.internal.pageSize.getHeight();
-        const lines = doc.splitTextToSize(text || ' ', maxWidth);
-
-        let y = margin;
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(11);
-
-        for (let i = 0; i < lines.length; i++) {
-          if (y > pageHeight - margin) {
-            doc.addPage();
-            y = margin;
-          }
-          doc.text(lines[i], margin, y);
-          y += 16;
-        }
-        return doc.output('blob');
-      }
-
-      // Engine C: DOCX Conversions
-      async function convertDocx(items, outFormat) {
-        if (!window.mammoth) throw new Error('Mammoth DOCX engine failed to load.');
-        const outputs = [];
-        for (let i = 0; i < items.length; i++) {
-          updateProgress(((i + 0.5) / items.length) * 85, `Processing ${items[i].file.name}...`);
-          const arrayBuffer = await items[i].file.arrayBuffer();
-          const stem = baseName(items[i].file.name);
-
-          if (outFormat === 'html') {
-            const res = await window.mammoth.convertToHtml({ arrayBuffer });
-            const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${stem}</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;line-height:1.6;}</style></head><body>${res.value}</body></html>`;
-            outputs.push({
-              name: `${stem}.html`,
-              blob: new Blob([fullHtml], { type: 'text/html;charset=utf-8' }),
-            });
-          } else if (outFormat === 'txt') {
-            const res = await window.mammoth.extractRawText({ arrayBuffer });
-            outputs.push({
-              name: `${stem}.txt`,
-              blob: new Blob([res.value], { type: 'text/plain;charset=utf-8' }),
-            });
-          } else if (outFormat === 'pdf') {
-            const res = await window.mammoth.extractRawText({ arrayBuffer });
-            outputs.push({
-              name: `${stem}.pdf`,
-              blob: textToPdfBlob(res.value),
-            });
-          }
-        }
-
-        if (outputs.length === 1) {
-          return { blob: outputs[0].blob, filename: outputs[0].name };
-        }
-        const zip = new window.JSZip();
-        outputs.forEach((o) => zip.file(o.name, o.blob));
-        return { blob: await zip.generateAsync({ type: 'blob' }), filename: `easeExc-docx-${outFormat}.zip` };
-      }
-
-      // Engine D: HTML / TXT Conversions (including HTML -> ZIP without double-zipping)
-      async function convertMarkupOrText(items, outFormat) {
-        if (outFormat === 'zip') {
-          return packageFilesToZip(items, items.length === 1 ? `${baseName(items[0].file.name)}.zip` : 'easeExc-html-bundle.zip');
-        }
-
-        const outputs = [];
-        for (let i = 0; i < items.length; i++) {
-          updateProgress(((i + 0.5) / items.length) * 85, `Converting ${items[i].file.name}...`);
-          const rawText = await items[i].file.text();
-          const stem = baseName(items[i].file.name);
-
-          if (outFormat === 'pdf') {
-            let cleanText = rawText;
-            if (items[i].group === 'html') {
-              const parser = new DOMParser();
-              const parsed = parser.parseFromString(rawText, 'text/html');
-              cleanText = parsed.body ? parsed.body.innerText || parsed.body.textContent || '' : rawText;
-            }
-            outputs.push({ name: `${stem}.pdf`, blob: textToPdfBlob(cleanText) });
-          } else if (outFormat === 'txt') {
-            const parser = new DOMParser();
-            const parsed = parser.parseFromString(rawText, 'text/html');
-            const cleanText = parsed.body ? parsed.body.innerText || parsed.body.textContent || '' : rawText;
-            outputs.push({ name: `${stem}.txt`, blob: new Blob([cleanText], { type: 'text/plain;charset=utf-8' }) });
-          } else if (outFormat === 'html') {
-            const escaped = rawText
-              .replace(/&/g, '&amp;')
-              .replace(/</g, '&lt;')
-              .replace(/>/g, '&gt;');
-            const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${stem}</title></head><body><pre style="white-space:pre-wrap;font-family:monospace;">${escaped}</pre></body></html>`;
-            outputs.push({ name: `${stem}.html`, blob: new Blob([htmlDoc], { type: 'text/html;charset=utf-8' }) });
-          }
-        }
-
-        if (outputs.length === 1) {
-          return { blob: outputs[0].blob, filename: outputs[0].name };
-        }
-        const zip = new window.JSZip();
-        outputs.forEach((o) => zip.file(o.name, o.blob));
-        return { blob: await zip.generateAsync({ type: 'blob' }), filename: `easeExc-${outFormat}-batch.zip` };
-      }
-
-      // Engine E: Spreadsheets & Data (XLSX <-> CSV <-> JSON)
-      async function convertSpreadsheets(items, outFormat) {
-        if (!window.XLSX) throw new Error('SheetJS spreadsheet engine failed to load.');
-        const outputs = [];
-        for (let i = 0; i < items.length; i++) {
-          updateProgress(((i + 0.5) / items.length) * 85, `Transforming ${items[i].file.name}...`);
-          const item = items[i];
-          const stem = baseName(item.file.name);
-          let workbook;
-
-          if (item.ext === 'json') {
-            const jsonText = await item.file.text();
-            const parsed = JSON.parse(jsonText);
-            const rows = Array.isArray(parsed) ? parsed : [parsed];
-            const ws = window.XLSX.utils.json_to_sheet(rows);
-            workbook = window.XLSX.utils.book_new();
-            window.XLSX.utils.book_append_sheet(workbook, ws, 'Sheet1');
-          } else {
-            const buf = await item.file.arrayBuffer();
-            workbook = window.XLSX.read(buf, { type: 'array' });
-          }
-
-          const firstSheetName = workbook.SheetNames[0];
-          const firstSheet = workbook.Sheets[firstSheetName];
-
-          if (outFormat === 'csv') {
-            const csv = window.XLSX.utils.sheet_to_csv(firstSheet);
-            outputs.push({ name: `${stem}.csv`, blob: new Blob([csv], { type: 'text/csv;charset=utf-8' }) });
-          } else if (outFormat === 'json') {
-            const jsonArr = window.XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-            outputs.push({
-              name: `${stem}.json`,
-              blob: new Blob([JSON.stringify(jsonArr, null, 2)], { type: 'application/json;charset=utf-8' }),
-            });
-          } else if (outFormat === 'xlsx') {
-            const xlsxOut = window.XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
-            outputs.push({
-              name: `${stem}.xlsx`,
-              blob: new Blob([xlsxOut], {
-                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-              }),
-            });
-          }
-        }
-
-        if (outputs.length === 1) {
-          return { blob: outputs[0].blob, filename: outputs[0].name };
-        }
-        const zip = new window.JSZip();
-        outputs.forEach((o) => zip.file(o.name, o.blob));
-        return { blob: await zip.generateAsync({ type: 'blob' }), filename: `easeExc-data-${outFormat}.zip` };
-      }
-
-      // Engine F: Audio & Video-to-MP3/WAV/OGG
-      function audioBufferToWavBlob(audioBuffer) {
-        const numChannels = audioBuffer.numberOfChannels;
-        const sampleRate = audioBuffer.sampleRate;
-        const format = 1; // PCM
-        const bitDepth = 16;
-        const samples = audioBuffer.length;
-        const blockAlign = (numChannels * bitDepth) / 8;
-        const byteRate = sampleRate * blockAlign;
-        const dataSize = samples * blockAlign;
-        const buffer = new ArrayBuffer(44 + dataSize);
-        const view = new DataView(buffer);
-
-        const writeStr = (offset, str) => {
-          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-        };
-
-        writeStr(0, 'RIFF');
-        view.setUint32(4, 36 + dataSize, true);
-        writeStr(8, 'WAVE');
-        writeStr(12, 'fmt ');
-        view.setUint32(16, 16, true);
-        view.setUint16(20, format, true);
-        view.setUint16(22, numChannels, true);
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, byteRate, true);
-        view.setUint16(32, blockAlign, true);
-        view.setUint16(34, bitDepth, true);
-        writeStr(36, 'data');
-        view.setUint32(40, dataSize, true);
-
-        const channels = [];
-        for (let c = 0; c < numChannels; c++) channels.push(audioBuffer.getChannelData(c));
-
-        let offset = 44;
-        for (let i = 0; i < samples; i++) {
-          for (let c = 0; c < numChannels; c++) {
-            const s = Math.max(-1, Math.min(1, channels[c][i]));
-            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-            offset += 2;
-          }
-        }
-        return new Blob([buffer], { type: 'audio/wav' });
-      }
-
-      function audioBufferToMp3Blob(audioBuffer) {
-        if (!window.lamejs) throw new Error('MP3 encoder failed to load.');
-        const channels = Math.min(2, audioBuffer.numberOfChannels);
-        const sampleRate = audioBuffer.sampleRate;
-        const mp3Encoder = new window.lamejs.Mp3Encoder(channels, sampleRate, 128);
-        const mp3Data = [];
-
-        const floatTo16Bit = (floatArr) => {
-          const out = new Int16Array(floatArr.length);
-          for (let i = 0; i < floatArr.length; i++) {
-            const s = Math.max(-1, Math.min(1, floatArr[i]));
-            out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
-          }
-          return out;
-        };
-
-        const left = floatTo16Bit(audioBuffer.getChannelData(0));
-        const right = channels > 1 ? floatTo16Bit(audioBuffer.getChannelData(1)) : left;
-        const blockSize = 1152;
-
-        for (let i = 0; i < left.length; i += blockSize) {
-          const leftChunk = left.subarray(i, i + blockSize);
-          const rightChunk = right.subarray(i, i + blockSize);
-          const mp3buf = channels > 1
-            ? mp3Encoder.encodeBuffer(leftChunk, rightChunk)
-            : mp3Encoder.encodeBuffer(leftChunk);
-          if (mp3buf.length > 0) mp3Data.push(mp3buf);
-        }
-        const endBuf = mp3Encoder.flush();
-        if (endBuf.length > 0) mp3Data.push(endBuf);
-
-        return new Blob(mp3Data, { type: 'audio/mp3' });
-      }
-
-      async function audioBufferToOggBlob(audioBuffer) {
-        if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')) {
-          const offlineCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const dest = offlineCtx.createMediaStreamDestination();
-          const source = offlineCtx.createBufferSource();
-          source.buffer = audioBuffer;
-          source.connect(dest);
-
-          const recorder = new MediaRecorder(dest.stream, { mimeType: 'audio/ogg;codecs=opus' });
-          const chunks = [];
-          recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-
-          const done = new Promise((resolve) => {
-            recorder.onstop = () => resolve(new Blob(chunks, { type: 'audio/ogg' }));
-          });
-
-          recorder.start();
-          source.start(0);
-          source.onended = () => {
-            recorder.stop();
-            offlineCtx.close();
-          };
-          return done;
-        }
-        return audioBufferToWavBlob(audioBuffer);
-      }
-
-      async function convertAudioOrVideo(items, outFormat) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) throw new Error('Web Audio API is not supported in this browser.');
-        const audioCtx = new AudioCtx();
-        const outputs = [];
-
-        try {
-          for (let i = 0; i < items.length; i++) {
-            updateProgress(((i + 0.3) / items.length) * 85, `Decoding audio stream from ${items[i].file.name}...`);
-            const arrayBuffer = await items[i].file.arrayBuffer();
-            const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-            const stem = baseName(items[i].file.name);
-
-            updateProgress(((i + 0.7) / items.length) * 85, `Encoding ${stem}.${outFormat}...`);
-            let outBlob;
-            if (outFormat === 'mp3') {
-              outBlob = audioBufferToMp3Blob(audioBuffer);
-            } else if (outFormat === 'ogg') {
-              outBlob = await audioBufferToOggBlob(audioBuffer);
-            } else {
-              outBlob = audioBufferToWavBlob(audioBuffer);
-            }
-            outputs.push({ name: `${stem}.${outFormat}`, blob: outBlob });
-          }
-        } finally {
-          await audioCtx.close();
-        }
-
-        if (outputs.length === 1) {
-          return { blob: outputs[0].blob, filename: outputs[0].name };
-        }
-        const zip = new window.JSZip();
-        outputs.forEach((o) => zip.file(o.name, o.blob));
-        return { blob: await zip.generateAsync({ type: 'blob' }), filename: `easeExc-audio-${outFormat}.zip` };
-      }
-
-      // Engine G: Universal ZIP Archiver & Extractor
-      async function packageFilesToZip(items, customZipName) {
-        if (!window.JSZip) throw new Error('JSZip library failed to load.');
-        const zip = new window.JSZip();
-        const used = new Set();
-
-        for (let i = 0; i < items.length; i++) {
-          updateProgress(((i + 0.5) / items.length) * 85, `Archiving ${items[i].file.name}...`);
-          let name = items[i].file.name;
-          let count = 1;
-          while (used.has(name)) {
-            const ext = getExt(items[i].file.name);
-            const stem = baseName(items[i].file.name);
-            name = ext ? `${stem}_${count++}.${ext}` : `${stem}_${count++}`;
-          }
-          used.add(name);
-          zip.file(name, items[i].file);
-        }
-
-        updateProgress(95, 'Compressing ZIP archive...');
-        const zipBlob = await zip.generateAsync({
-          type: 'blob',
-          compression: 'DEFLATE',
-          compressionOptions: { level: 6 },
-        });
-        const outName = customZipName || (items.length === 1 ? `${baseName(items[0].file.name)}.zip` : 'easeExc-archive.zip');
-        return { blob: zipBlob, filename: outName };
-      }
-
-      async function extractZipArchives(items) {
-        if (!window.JSZip) throw new Error('JSZip library failed to load.');
-        const entries = [];
-        for (let i = 0; i < items.length; i++) {
-          updateProgress(((i + 0.4) / items.length) * 85, `Extracting ${items[i].file.name}...`);
-          const buf = await items[i].file.arrayBuffer();
-          const zip = await window.JSZip.loadAsync(buf);
-
-          const filePaths = Object.keys(zip.files).filter((p) => !zip.files[p].dir);
-          for (const path of filePaths) {
-            const blob = await zip.files[path].async('blob');
-            const cleanName = path.split('/').pop() || path;
-            entries.push({ path, name: cleanName, blob });
-          }
-        }
-        return entries;
-      }
-
-      // =========================================================
-      // 10. MASTER CONVERSION DISPATCHER
-      // =========================================================
-      convertBtn.addEventListener('click', async () => {
-        if (state.isConverting || state.files.length === 0 || !state.selectedFormat) return;
-
-        hideError();
-        resetOutputState();
-        state.isConverting = true;
-        convertBtn.disabled = true;
-        convertBtn.classList.add('opacity-70', 'cursor-not-allowed');
-        convertBtnText.textContent = 'Transforming...';
-
-        try {
-          updateProgress(10, 'Preparing browser conversion engine...');
-          const group = state.detectedGroup;
-          const outFmt = state.selectedFormat;
-
-          if (outFmt === 'extract-zip') {
-            const entries = await extractZipArchives(state.files);
-            if (entries.length === 0) {
-              throw new Error('The selected ZIP archive contains no extractable files.');
-            }
-            state.extractedEntries = entries;
-            updateProgress(100, `Extracted ${entries.length} file${entries.length > 1 ? 's' : ''} successfully!`);
-            renderExtractedDrawer(entries);
-            showToast('Archive Extracted', `${entries.length} files ready to save.`);
-            return;
-          }
-
-          let result;
-          if (outFmt === 'zip') {
-            result = await packageFilesToZip(state.files);
-          } else if (group === 'image') {
-            result = await convertImages(state.files, outFmt);
-          } else if (group === 'pdf') {
-            result = await convertPdfs(state.files, outFmt);
-          } else if (group === 'docx') {
-            result = await convertDocx(state.files, outFmt);
-          } else if (group === 'html' || group === 'txt') {
-            result = await convertMarkupOrText(state.files, outFmt);
-          } else if (group === 'sheet') {
-            result = await convertSpreadsheets(state.files, outFmt);
-          } else if (group === 'audio' || group === 'video') {
-            result = await convertAudioOrVideo(state.files, outFmt);
-          } else {
-            result = await packageFilesToZip(state.files);
-          }
-
-          updateProgress(100, `Complete! Output size: ${formatBytes(result.blob.size)}`);
-          bindDownloadOutput(result.blob, result.filename);
-          showToast('Conversion Complete', `${result.filename} (${formatBytes(result.blob.size)}) is ready.`);
-        } catch (err) {
-          console.error(err);
-          showError(err?.message || 'An unexpected error occurred while converting your file.');
-          progressSection.classList.add('hidden');
-        } finally {
-          state.isConverting = false;
-          convertBtn.disabled = false;
-          convertBtn.classList.remove('opacity-70', 'cursor-not-allowed');
-          convertBtnText.textContent = 'Convert Files Now';
-        }
-      });
-    })();
-  </script>
-<script>
-(function () {
-  function isCapacitorApp() {
-    return !!(window.Capacitor && (
-      (typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ||
-      window.Capacitor.platform === 'android' ||
-      window.Capacitor.isNative === true
-    ));
-  }
-
-  async function nativeSaveAndShare(blob, filename) {
-    const cap = window.Capacitor;
-    const { Filesystem, Share } = cap.Plugins || {};
-    if (!Filesystem) throw new Error('Filesystem plugin missing');
-
-    const base64Data = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-
-    const safeName = (filename || 'easeExc-output').replace(/[^a-zA-Z0-9._-]/g, '_');
-
-    // 1. Write to CACHE (requires zero Android storage permissions)
-    const cached = await Filesystem.writeFile({
-      path: safeName,
-      data: base64Data,
-      directory: 'CACHE'
-    });
-
-    // 2. Also try saving a copy in Documents/easeExc
-    try {
-      await Filesystem.writeFile({
-        path: 'easeExc/' + safeName,
-        data: base64Data,
-        directory: 'DOCUMENTS',
-        recursive: true
-      });
-    } catch (e) {}
-
-    // 3. Open Android native Save / Share sheet
-    if (Share && typeof Share.share === 'function') {
-      await Share.share({
-        title: safeName,
-        url: cached.uri,
-        dialogTitle: 'Save or Share ' + safeName
-      });
-    }
-  }
-
-  // Intercept clicks on Download and Save/Share buttons inside Capacitor APK
-  document.addEventListener('click', function (e) {
-    if (!isCapacitorApp()) return;
-    const btn = e.target.closest('button, a');
-    if (!btn) return;
-    const label = (btn.innerText || btn.textContent || '').trim();
-    if (!/^(Download|Save\s*\/\s*Share)/i.test(label)) return;
-
-    const anchor = btn.tagName === 'A' ? btn : btn.parentElement && btn.parentElement.querySelector('a[download]');
-    const filename = (anchor && anchor.getAttribute('download')) ||
-      label.replace(/^Download\s+/i, '').replace(/\s*\([^)]+\)\s*$/, '').trim() ||
-      'easeExc-file';
-
-    if (window.__lastConvertedBlob instanceof Blob) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      nativeSaveAndShare(window.__lastConvertedBlob, window.__lastConvertedName || filename)
-        .catch(err => alert('Save error: ' + (err && err.message ? err.message : err)));
-    }
-  }, true);
-
-  // Hook URL.createObjectURL so every generated Blob is captured automatically
-  const origCreateObjectURL = URL.createObjectURL.bind(URL);
-  URL.createObjectURL = function (obj) {
-    if (obj instanceof Blob) {
-      window.__lastConvertedBlob = obj;
-    }
-    return origCreateObjectURL(obj);
-  };
-})();
-</script>
+  <!-- Fixed Native Bottom Navigation Bar (Clean SVG Icons) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="convert">
+      <svg class="nav-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 3 21 3 21 8"></polyline>
+        <line x1="4" y1="20" x2="21" y2="3"></line>
+        <polyline points="21 16 21 21 16 21"></polyline>
+        <line x1="15" y1="15" x2="21" y2="21"></line>
+        <line x1="4" y1="4" x2="9" y2="9"></line>
+      </svg>
+      <span class="nav-lbl">Convert</span>
+    </button>
+
+    <button class="nav-item" data-tab="studio">
+      <svg class="nav-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <span class="nav-lbl">Studio</span>
+    </button>
+
+    <button class="nav-item" data-tab="history">
+      <svg class="nav-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <polyline points="12 7 12 12 15 15"></polyline>
+      </svg>
+      <span class="nav-lbl">History</span>
+    </button>
+
+    <button class="nav-item" data-tab="settings">
+      <svg class="nav-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span class="nav-lbl">Settings</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
 </body>
-              </html>
+</html>
